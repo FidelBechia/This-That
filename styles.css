@@ -82,6 +82,15 @@ main {
     color: #E66235;
 }
 
+#texto-metodos {
+    display: flex;
+    box-sizing: border-box;
+    font-size: 20px;
+    width: 800px;
+    flex-wrap: nowrap;
+    margin: 0 4rem;
+}
+
 #reservas {
     width: 60vw;
     background-color: #FFBC8C;

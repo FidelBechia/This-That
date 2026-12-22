@@ -219,3 +219,78 @@ footer {
     padding: 2px 4px;
     border-radius: 12px;
 }
+
+@media (max-width: 360px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    header {
+        display: flex;
+        position: sticky;
+        padding: 0;
+        flex-direction: column;
+        align-items: center;
+        background-color: black;
+        padding-bottom: 16px;
+    }
+
+    #h2-titulo {
+        color: white;
+        margin-top: 0;
+    }
+    
+    main {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    #metodos {
+        padding: 18px;
+    }
+
+    .metodo-titulo {
+        font-size: 18px;
+    }
+
+    #texto-metodos {
+        background-color: black;
+        color: white;
+        padding: 8px;
+        border-top: 2px solid #89391C;
+        border-bottom: 2px solid #89391C;
+    }
+
+    #reservas {
+        margin: 0 auto;
+        margin-bottom: 20px;
+        margin-top: 15px;
+        width: 90vw;
+        padding: 16px;
+    }
+
+    #boton-reservar {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    footer {
+        font-size: 10px;
+    }
+
+    #titulo-footer {
+        display: none;
+    }
+
+    .footer-foto {
+        display: none;
+    }
+}

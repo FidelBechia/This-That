@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Doppio+One&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+
+/*
+#FFBC8C - Peach Glow - Durazno
+#E66235 - Spicy Paprika - Naranja
+#89391C - Brandy - Bordó
+#5E2D19 - Dark Walnut - Marrón
+#030004 - Black
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fafafa;
+    color: black;
+    font-family: "DM Sans", sans-serif;
+    font-size: 18px;
+    margin: 0;
+}
+
+h1 {
+    font-family: "Fraunces", sans-serif;
+    font-size: 60px;
+    color: #E66235;
+}
+
+h2 {
+    font-family: "Fraunces", sans-serif;
+    font-size: 28px;
+}
+
+nav a {
+    font-family: "DM Sans", sans-serif;
+    color: #E66235;
+}
+
+.hipervinculos {
+    padding-right: 15px;
+    font-weight: bold;
+}
+
+.hipervinculos:hover {
+    color: #89391C;
+}
+
+header {
+    padding: 3rem 2rem;
+    border-bottom: 2px solid #89391C;
+    padding-left: 10rem;
+}
+
+main {
+    padding: 3rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    margin-left: 1.5rem;
+}
+
+#metodos {
+    background-color: #c5c5c543;
+    padding: 20px;
+    border: 1px solid #c5c5c5;
+    border-radius: 32px;
+}
+
+.metodo-titulo {
+    font-family: "Fraunces", sans-serif;
+    font-size: 20px;
+    color: #E66235;
+}
+
+.precio {
+    font-weight: bold;
+    color: #E66235;
+}
+
+#reservas {
+    width: 60vw;
+    background-color: #FFBC8C;
+    padding: 28px;
+    margin: 40px;
+    margin-left: 20vw;
+    margin-right: 20vw;
+    border-radius: 36px;
+    border: 1px solid #89391C;
+}
+
+#contenedor-reservas {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+#boton-reservar {
+    display: flex;
+    align-items: center;
+    font-family: 'DM Sans';
+    font-size: 28px;
+    font-weight: 400;
+    border: none;
+    border-radius: 24px;
+    background-color: #ffd1b1;
+    padding: 20px;
+    box-shadow: 0 8px 0 #9f7d65;
+}
+
+#boton-reservar:hover:not(:disabled) {
+    color: #F2ECE1;
+    background-color: #89391C;
+    box-shadow: 0 8px 0 #3b1a0e;
+    cursor: pointer;
+}
+
+#boton-reservar:active:not(:disabled) {
+    box-shadow: none;
+    transform: translateY(8px);
+}
+
+#boton-reservar:disabled {
+    color: #5E2D19;
+    background-color: #c9b5a6;
+    cursor: not-allowed;
+}
+
+.thisthat-p {
+    color: #E66235;
+    font-weight: bold;
+}
+
+footer {
+    width: 100%;
+    background-color: #5E2D19;
+    padding: 10px;
+    color: white;
+    font-size: 14px;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 20px;
+    max-width: 1030px;
+    margin: 0 auto;
+    padding: 40px 5px;
+    padding-top: 10px;
+}
+
+#titulo-footer {
+    display: flex;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.thisthat-logo {
+    background-color: #E66235;
+    padding: 4px;
+    border-radius: 16px;
+}
+
+.subtitulo-footer {
+    background-color: #E66235;
+    padding: 2px 4px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-left: -5px;
+}
+
+.subtitulos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-foto {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#foto-local {
+    width: 172px;
+    max-width: 100%;
+    border: 4px solid #3b1e139b;
+    border-radius: 28px;
+    display: block;
+}
+
+.footer-texto {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.texto-uno-footer {
+    font-size: 18px;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.texto-dos-footer {
+    color: #F2ECE1;
+}
+
+.texto-fondo-naranja {
+    background-color: #E66235;
+    padding: 2px 4px;
+    border-radius: 12px;
+}

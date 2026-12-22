@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This & That | Café de Especialidad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Plus Jakarta Sans para estética nórdica minimalista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        nordic: {
+                            cream: '#FAF7F2',
+                            sand: '#F2ECE1',
+                            oat: '#E6DDD0',
+                            clay: '#D97736',
+                            orange: '#E06426',
+                            orangeHover: '#C8531A',
+                            espresso: '#2C1E16',
+                            roast: '#4A3525',
+                            latte: '#8C7362'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-nordic-cream text-nordic-espresso font-sans antialiased selection:bg-nordic-orange selection:text-white">
+
+    <!-- ==================== NAVEGACIÓN PRINCIPAL ==================== -->
+    <header class="sticky top-0 z-40 bg-nordic-cream/90 backdrop-blur-md border-b border-nordic-oat">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo / Marca -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-nordic-orange flex items-center justify-center text-white font-display font-bold text-lg shadow-sm group-hover:bg-nordic-espresso transition-colors">
+                    T&T
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl tracking-tight text-nordic-espresso block leading-none">This & That</span>
+                    <span class="text-[11px] uppercase tracking-widest text-nordic-latte font-medium">Specialty Coffee</span>
+                </div>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-nordic-roast">
+                <a href="#experiencia" class="hover:text-nordic-orange transition-colors">Métodos</a>
+                <a href="#reservas" class="hover:text-nordic-orange transition-colors">Reservar Taza</a>
+                <a href="#cata" class="hover:text-nordic-orange transition-colors">Cata Semanal</a>
+                <a href="#soundtrack" class="hover:text-nordic-orange transition-colors">Soundtrack</a>
+            </nav>
+
+            <!-- Botón Acceso Staff / Lectura de Reservas -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleStaffModal()" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-sand hover:bg-nordic-oat text-nordic-espresso text-xs sm:text-sm font-medium transition-all border border-nordic-oat">
+                    <svg class="w-4 h-4 text-nordic-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                    </svg>
+                    <span>Reservas Recibidas</span>
+                    <span id="staff-badge-count" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-nordic-orange text-white">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (NÓRDICO & CÁLIDO) ==================== -->
+    <section class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-nordic-oat">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Texto -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nordic-sand border border-nordic-oat text-xs font-medium text-nordic-roast">
+                        <span class="w-2 h-2 rounded-full bg-nordic-orange animate-pulse"></span>
+                        Abierto todos los días · 8:00 a. m. – 8:00 p. m.
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-nordic-espresso tracking-tight leading-[1.1]">
+                        Calma nórdica, <br>
+                        <span class="text-nordic-orange">extracción precisa.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-nordic-roast max-w-xl leading-relaxed font-normal">
+                        En <strong>This & That</strong> celebramos el tiempo que requiere cada grano. Reservá tu método de filtrado lento del día o acercate sin prisa por una prensa francesa recién hecha.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#reservas" class="px-6 py-3.5 rounded-2xl bg-nordic-orange hover:bg-nordic-orangeHover text-white font-medium text-sm sm:text-base shadow-sm transition-all">
+                            Reservar extracción especial
+                        </a>
+                        <a href="#experiencia" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-nordic-sand text-nordic-espresso border border-nordic-oat font-medium text-sm sm:text-base transition-all">
+                            Explorar carta
+                        </a>
+                    </div>
+
+                    <!-- Indicadores rápidos de reglas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-nordic-oat/80 max-w-lg">
+                        <div>
+                            <p class="font-display font-bold text-xl text-nordic-espresso">50 tazas</p>
+                            <p class="text-xs text-nordic-latte">Cupo especial por día</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl text-nordic-espresso">30 min</p>
+                            <p class="text-xs text-nordic-latte">Tolerancia de retiro</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl text-nordic-espresso">Walk-in</p>
+                            <p class="text-xs text-nordic-latte">Prensa libre todo el día</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual Minimalista (Arte Geométrico / Tarjeta de Esencia) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-nordic-sand p-6 sm:p-8 border border-nordic-oat shadow-sm">
+                        <!-- Ilustración SVG Minimalista de Métodos de Café -->
+                        <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-nordic-orange via-nordic-clay to-nordic-roast p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                            <div class="flex justify-between items-start z-10">
+                                <span class="text-xs uppercase tracking-widest bg-black/20 backdrop-blur-sm px-3 py-1 rounded-full">Edición Diaria</span>
+                                <span class="font-display font-bold text-lg">01 / 50</span>
+                            </div>
+
+                            <!-- SVG Decorativo Minimalista de Goteo / V60 -->
+                            <svg class="w-32 h-32 mx-auto text-nordic-cream/90 my-2 z-10" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M25 30 H95 L72 75 H48 L25 30 Z" stroke-linejoin="round"/>
+                                <path d="M88 42 C102 42, 102 62, 80 62" stroke-linecap="round"/>
+                                <line x1="60" y1="75" x2="60" y2="88" stroke-linecap="round" stroke-dasharray="3 4"/>
+                                <path d="M38 95 H82" stroke-linecap="round"/>
+                                <rect x="44" y="88" width="32" height="18" rx="4"/>
+                            </svg>
+
+                            <div class="z-10">
+                                <p class="font-display font-semibold text-lg leading-snug">V60 · Kyoto Drip · Siphon</p>
+                                <p class="text-xs text-nordic-cream/80 mt-0.5">Preparados al momento de tu reserva</p>
+                            </div>
+                        </div>
+
+                        <!-- Nota de tolerancia destacada -->
+                        <div class="mt-5 flex items-start gap-3 bg-white p-4 rounded-2xl border border-nordic-oat">
+                            <div class="w-8 h-8 rounded-xl bg-nordic-orange/10 text-nordic-orange flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="text-xs text-nordic-roast leading-relaxed">
+                                <strong class="text-nordic-espresso block mb-0.5">Compromiso de frescura (30 min)</strong>
+                                Si reservás para las 9:00 a. m., tenés hasta las 9:30 a. m. para retirar tu taza. Pasado ese tiempo, la reserva caduca automáticamente.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CARTA DE MÉTODOS (CON RESERVA VS WALK-IN) ==================== -->
+    <section id="experiencia" class="py-20 bg-white border-b border-nordic-oat">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-nordic-orange">Nuestra Carta</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-nordic-espresso mt-2">Dos ritmos, una misma calidez</h2>
+                <p class="text-nordic-roast mt-3 text-sm sm:text-base">
+                    Precios expresados en dólares estadounidenses (USD). Elegí entre nuestras extracciones de precisión con cupo diario o nuestro servicio continuo sin reserva.
+                </p>
+            </div>
+
+            <!-- Grid de Métodos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: V60 -->
+                <div class="rounded-3xl bg-nordic-cream p-6 border border-nordic-oat flex flex-col justify-between hover:border-nordic-orange/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-nordic-orange/15 text-nordic-orange text-xs font-semibold">Con Reserva</span>
+                            <span class="font-display font-bold text-2xl text-nordic-espresso">$5</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-nordic-espresso">V60 Pour Over</h3>
+                        <p class="text-xs text-nordic-latte mt-1 mb-4">Filtrado cónico manual · Notas florales y limpias</p>
+                        <p class="text-sm text-nordic-roast leading-relaxed">
+                            Extracción controlada por vertido en espiral que resalta la acidez brillante y el perfil aromático del origen del día.
+                        </p>
+                    </div>
+                    <button onclick="preselectMethod('V60')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-nordic-orange hover:text-white text-nordic-espresso border border-nordic-oat text-sm font-medium transition-colors">
+                        Elegir V60
+                    </button>
+                </div>
+
+                <!-- Card 2: Kyoto Drip -->
+                <div class="rounded-3xl bg-nordic-cream p-6 border border-nordic-oat flex flex-col justify-between hover:border-nordic-orange/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-nordic-orange/15 text-nordic-orange text-xs font-semibold">Con Reserva</span>
+                            <span class="font-display font-bold text-2xl text-nordic-espresso">$7</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-nordic-espresso">Kyoto Drip</h3>
+                        <p class="text-xs text-nordic-latte mt-1 mb-4">Goteo en frío lento · Sedoso y achocolatado</p>
+                        <p class="text-sm text-nordic-roast leading-relaxed">
+                            Extracción gota a gota en torre de cristal durante horas. Cuerpo licoroso, dulzor natural y cero amargor.
+                        </p>
+                    </div>
+                    <button onclick="preselectMethod('Kyoto drip')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-nordic-orange hover:text-white text-nordic-espresso border border-nordic-oat text-sm font-medium transition-colors">
+                        Elegir Kyoto Drip
+                    </button>
+                </div>
+
+                <!-- Card 3: Siphon -->
+                <div class="rounded-3xl bg-nordic-cream p-6 border border-nordic-oat flex flex-col justify-between hover:border-nordic-orange/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-nordic-orange/15 text-nordic-orange text-xs font-semibold">Con Reserva</span>
+                            <span class="font-display font-bold text-2xl text-nordic-espresso">$8</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-nordic-espresso">Siphon Japonés</h3>
+                        <p class="text-xs text-nordic-latte mt-1 mb-4">Inmersión al vacío · Aromático y envolvente</p>
+                        <p class="text-sm text-nordic-roast leading-relaxed">
+                            Preparación teatral por presión de vapor y vacío. Produce una taza cristalina con textura aterciopelada y temperatura ideal.
+                        </p>
+                    </div>
+                    <button onclick="preselectMethod('Siphon')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-nordic-orange hover:text-white text-nordic-espresso border border-nordic-oat text-sm font-medium transition-colors">
+                        Elegir Siphon
+                    </button>
+                </div>
+
+                <!-- Card 4: Prensa Francesa Walk-In -->
+                <div class="rounded-3xl bg-nordic-espresso text-nordic-cream p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-nordic-orange text-white text-xs font-semibold">Walk-In · Sin Reserva</span>
+                            <span class="font-display font-bold text-2xl text-white">$3</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Prensa Francesa</h3>
+                        <p class="text-xs text-nordic-oat/80 mt-1 mb-4">Inmersión clásica · Sin límite por persona</p>
+                        <p class="text-sm text-nordic-cream/85 leading-relaxed">
+                            Disponible directamente en barra desde las 8:00 a. m. hasta el cierre. Ideal para acompañar la tarde sin necesidad de agendar.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/15 flex items-center gap-2 text-xs text-nordic-oat">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Disponible en mostrador todo el día
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SISTEMA DE RESERVAS DE PREPARACIONES ESPECIALES ==================== -->
+    <section id="reservas" class="py-20 bg-nordic-cream border-b border-nordic-oat">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Columna Izquierda: Reglas y Disponibilidad en Tiempo Real -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-nordic-orange">Agenda tu Extracción</span>
+                        <h2 class="font-display text-3xl font-bold text-nordic-espresso mt-2">Reserva tu taza especial</h2>
+                        <p class="text-nordic-roast text-sm mt-3 leading-relaxed">
+                            Para garantizar la calidad de cada filtrado, elaboramos un máximo de <strong>50 tazas especiales por día</strong> entre V60, Kyoto Drip y Siphon.
+                        </p>
+                    </div>
+
+                    <!-- Monitor de Cupo Diario -->
+                    <div class="p-6 rounded-3xl bg-white border border-nordic-oat shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-latte">Disponibilidad del día elegido</span>
+                            <span id="selected-date-label" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-nordic-sand text-nordic-espresso">Hoy</span>
+                        </div>
+                        
+                        <div class="flex items-baseline gap-2">
+                            <span id="remaining-cups-count" class="font-display text-4xl font-bold text-nordic-orange">47</span>
+                            <span class="text-sm text-nordic-roast">/ 50 tazas disponibles</span>
+                        </div>
+
+                        <!-- Barra de progreso -->
+                        <div class="w-full h-2.5 bg-nordic-sand rounded-full overflow-hidden">
+                            <div id="cups-progress-bar" class="h-full bg-nordic-orange rounded-full transition-all duration-500" style="width: 94%;"></div>
+                        </div>
+
+                        <p id="availability-status-text" class="text-xs text-nordic-latte">
+                            Quedan cupos suficientes para tu reserva (máximo 2 tazas por persona).
+                        </p>
+                    </div>
+
+                    <!-- Condiciones Clave -->
+                    <div class="p-6 rounded-3xl bg-nordic-sand/70 border border-nordic-oat space-y-3 text-xs text-nordic-roast">
+                        <h4 class="font-display font-semibold text-sm text-nordic-espresso">Reglas de reserva</h4>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-nordic-orange font-bold">•</span>
+                                <span><strong>Límite personal:</strong> Máximo 2 tazas por persona por día.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-nordic-orange font-bold">•</span>
+                                <span><strong>Horario de retiro:</strong> Todos los días entre 8:00 a. m. y 8:00 p. m.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-nordic-orange font-bold">•</span>
+                                <span><strong>Tolerancia estricta de 30 minutos:</strong> Si tu reserva es a las 9:00 a. m. y no pasás antes de las 9:30 a. m., el pedido se cancela para mantener la calidad del servicio.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario Interactivo -->
+                <div class="lg:col-span-7">
+                    <form id="special-coffee-form" class="p-6 sm:p-8 rounded-3xl bg-white border border-nordic-oat shadow-sm space-y-6">
+                        
+                        <!-- Datos del Cliente -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="customer-name" class="block text-xs font-semibold text-nordic-espresso mb-1.5">Tu nombre *</label>
+                                <input type="text" id="customer-name" required placeholder="Ej. Camila / Minho" 
+                                    class="w-full px-4 py-3 rounded-xl bg-nordic-cream border border-nordic-oat text-sm text-nordic-espresso focus:outline-none focus:border-nordic-orange">
+                            </div>
+                            <div>
+                                <label for="customer-contact" class="block text-xs font-semibold text-nordic-espresso mb-1.5">Contacto (Email o Instagram) *</label>
+                                <input type="text" id="customer-contact" required placeholder="Ej. @usuario o correo" 
+                                    class="w-full px-4 py-3 rounded-xl bg-nordic-cream border border-nordic-oat text-sm text-nordic-espresso focus:outline-none focus:border-nordic-orange">
+                            </div>
+                        </div>
+
+                        <!-- Fecha y Hora -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="reservation-date" class="block text-xs font-semibold text-nordic-espresso mb-1.5">Fecha de retiro *</label>
+                                <input type="date" id="reservation-date" required 
+                                    class="w-full px-4 py-3 rounded-xl bg-nordic-cream border border-nordic-oat text-sm text-nordic-espresso focus:outline-none focus:border-nordic-orange">
+                            </div>
+                            <div>
+                                <label for="reservation-time" class="block text-xs font-semibold text-nordic-espresso mb-1.5">Hora de retiro (8:00 a. m. - 8:00 p. m.) *</label>
+                                <select id="reservation-time" required 
+                                    class="w-full px-4 py-3 rounded-xl bg-nordic-cream border border-nordic-oat text-sm text-nordic-espresso focus:outline-none focus:border-nordic-orange">
+                                    <!-- Opciones generadas por JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Aviso dinámico de hora límite (+30 min) -->
+                        <div id="deadline-preview-box" class="px-4 py-3 rounded-xl bg-nordic-sand/80 border border-nordic-oat flex items-center justify-between text-xs">
+                            <span class="text-nordic-roast">Hora límite de retiro (+30 min):</span>
+                            <span id="deadline-time-text" class="font-display font-bold text-nordic-orange text-sm">09:30 a. m.</span>
+                        </div>
+
+                        <!-- Selección de Cantidad (1 o 2 tazas) -->
+                        <div>
+                            <label class="block text-xs font-semibold text-nordic-espresso mb-2">Cantidad de tazas (Máx. 2 por persona) *</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="cup-quantity" value="1" checked class="peer sr-only" onchange="updateOrderFormUI()">
+                                    <div class="p-3.5 rounded-xl border border-nordic-oat bg-nordic-cream peer-checked:bg-nordic-orange/10 peer-checked:border-nordic-orange text-center transition-all">
+                                        <span class="font-display font-bold text-sm text-nordic-espresso block">1 Taza</span>
+                                        <span class="text-[11px] text-nordic-latte">Individual</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="cup-quantity" value="2" class="peer sr-only" onchange="updateOrderFormUI()">
+                                    <div class="p-3.5 rounded-xl border border-nordic-oat bg-nordic-cream peer-checked:bg-nordic-orange/10 peer-checked:border-nordic-orange text-center transition-all">
+                                        <span class="font-display font-bold text-sm text-nordic-espresso block">2 Tazas</span>
+                                        <span class="text-[11px] text-nordic-latte">Máximo diario</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Selector Taza 1 -->
+                        <div>
+                            <label for="method-cup-1" class="block text-xs font-semibold text-nordic-espresso mb-1.5">Método para Taza 1 *</label>
+                            <select id="method-cup-1" onchange="updateOrderFormUI()" 
+                                class="w-full px-4 py-3 rounded-xl bg-nordic-cream border border-nordic-oat text-sm text-nordic-espresso focus:outline-none focus:border-nordic-orange">
+                                <option value="V60" data-price="5">V60 — $5 USD</option>
+                                <option value="Kyoto drip" data-price="7">Kyoto drip — $7 USD</option>
+                                <option value="Siphon" data-price="8">Siphon — $8 USD</option>
+                            </select>
+                        </div>
+
+                        <!-- Selector Taza 2 (Visible solo si elige 2 tazas) -->
+                        <div id="cup-2-container" class="hidden">
+                            <label for="method-cup-2" class="block text-xs font-semibold text-nordic-espresso mb-1.5">Método para Taza 2 *</label>
+                            <select id="method-cup-2" onchange="updateOrderFormUI()" 
+                                class="w-full px-4 py-3 rounded-xl bg-nordic-cream border border-nordic-oat text-sm text-nordic-espresso focus:outline-none focus:border-nordic-orange">
+                                <option value="V60" data-price="5">V60 — $5 USD</option>
+                                <option value="Kyoto drip" data-price="7">Kyoto drip — $7 USD</option>
+                                <option value="Siphon" data-price="8">Siphon — $8 USD</option>
+                            </select>
+                        </div>
+
+                        <!-- Total y Botón Confirmar -->
+                        <div class="pt-4 border-t border-nordic-oat flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-nordic-latte block">Total a abonar en local</span>
+                                <span id="order-total-price" class="font-display font-bold text-2xl text-nordic-espresso">$5 USD</span>
+                            </div>
+                            <button type="submit" id="submit-coffee-btn" class="px-7 py-3.5 rounded-2xl bg-nordic-orange hover:bg-nordic-orangeHover text-white font-medium text-sm shadow-sm transition-all">
+                                Confirmar reserva
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATA SEMANAL (8 CUPOS) ==================== -->
+    <section id="cata" class="py-20 bg-white border-b border-nordic-oat">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-nordic-espresso text-nordic-cream p-8 sm:p-12 relative overflow-hidden">
+                <!-- Detalle decorativo cálido -->
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-nordic-orange/20 blur-2xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-nordic-orange text-xs font-semibold">
+                            Experiencia Guiada · 1 vez por semana
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Cata Semanal de Origen</h2>
+                        <p class="text-nordic-cream/80 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Una sesión íntima en nuestra mesa de baristas. Probamos distintos perfiles de tueste, procesos de lavado y métodos de filtrado en simultáneo para entrenar el paladar.
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <span class="text-xs text-nordic-oat block">Valor por persona</span>
+                                <span class="font-display font-bold text-2xl text-white mt-0.5 block">$25 USD</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <span class="text-xs text-nordic-oat block">Cupos disponibles</span>
+                                <span class="font-display font-bold text-2xl text-nordic-orange mt-0.5 block"><span id="tasting-spots-left">6</span> / 8</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 col-span-2 sm:col-span-1">
+                                <span class="text-xs text-nordic-oat block">Incluye</span>
+                                <span class="font-medium text-sm text-white mt-1 block">Degustación múltiple</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario rápido Cata Semanal -->
+                    <div class="lg:col-span-5">
+                        <form id="tasting-form" class="p-6 rounded-2xl bg-nordic-roast/90 border border-white/15 space-y-4">
+                            <h3 class="font-display font-bold text-lg text-white">Reservar lugar en la cata</h3>
+                            <div>
+                                <label for="tasting-name" class="block text-xs text-nordic-oat mb-1">Nombre completo *</label>
+                                <input type="text" id="tasting-name" required placeholder="Tu nombre" 
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-nordic-espresso border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-nordic-orange">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="tasting-guests" class="block text-xs text-nordic-oat mb-1">Lugares</label>
+                                    <select id="tasting-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-nordic-espresso border border-white/15 text-sm text-white focus:outline-none focus:border-nordic-orange">
+                                        <option value="1">1 persona ($25)</option>
+                                        <option value="2">2 personas ($50)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="tasting-contact" class="block text-xs text-nordic-oat mb-1">Contacto *</label>
+                                    <input type="text" id="tasting-contact" required placeholder="@usuario / email" 
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-nordic-espresso border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-nordic-orange">
+                                </div>
+                            </div>
+                            <button type="submit" id="submit-tasting-btn" class="w-full py-3 px-4 rounded-xl bg-nordic-orange hover:bg-nordic-orangeHover text-white font-medium text-sm transition-colors">
+                                Reservar cupo de cata
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN MUSICAL: THIS & THAT / STRAY KIDS ==================== -->
+    <section id="soundtrack" class="py-20 bg-nordic-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-nordic-sand border border-nordic-oat p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="flex items-start sm:items-center gap-5 max-w-2xl">
+                    <!-- Disco / Vinilo Minimalista Naranja -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-nordic-orange to-nordic-clay flex items-center justify-center shrink-0 shadow-sm text-white">
+                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-nordic-orange">Inspiración & Soundtrack</span>
+                        <h3 class="font-display text-2xl font-bold text-nordic-espresso mt-1">Escuchá "This & That" y a Stray Kids</h3>
+                        <p class="text-sm text-nordic-roast mt-1.5 leading-relaxed">
+                            Nuestro nombre y paleta nacen de la música que acompaña nuestras mañanas. Dale play en tu plataforma favorita mientras disfrutás tu café.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botones a plataformas -->
+                <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-start lg:justify-end">
+                    <a href="https://www.youtube.com/results?search_query=Stray+Kids+This+%26+That" target="_blank" rel="noopener noreferrer" 
+                       class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-nordic-espresso hover:bg-nordic-orange text-white text-sm font-medium transition-colors">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        YouTube
+                    </a>
+                    <a href="https://open.spotify.com/search/Stray%20Kids%20This%20%26%20That" target="_blank" rel="noopener noreferrer" 
+                       class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-nordic-oat text-nordic-espresso border border-nordic-oat text-sm font-medium transition-colors">
+                        <svg class="w-4 h-4 fill-current text-nordic-orange" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        Spotify
+                    </a>
+                    <a href="https://music.apple.com/us/search?term=Stray%20Kids%20This%20%26%20That" target="_blank" rel="noopener noreferrer" 
+                       class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-nordic-oat text-nordic-espresso border border-nordic-oat text-sm font-medium transition-colors">
+                        Apple Music
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-nordic-espresso text-nordic-cream py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-nordic-orange flex items-center justify-center text-white font-display font-bold">
+                            T&T
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">This & That</span>
+                    </div>
+                    <p class="text-sm text-nordic-oat/80 leading-relaxed">
+                        Café de especialidad inspirado en la calidez minimalista. Filtrados lentos con reserva y prensa francesa walk-in.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-nordic-orange mb-3">Horarios de Atención</h4>
+                    <p class="text-sm text-white font-medium">Todos los días</p>
+                    <p class="text-sm text-nordic-oat/80 mt-0.5">8:00 a. m. – 8:00 p. m.</p>
+                    <p class="text-xs text-nordic-oat/60 mt-2">Prensa francesa sin reserva disponible durante todo el horario.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-nordic-orange mb-3">Ubicación</h4>
+                    <!-- Espacio listo para que edites la dirección -->
+                    <p id="cafe-address" class="text-sm text-white font-medium">Callao 1342</p>
+                    <p class="text-xs text-nordic-oat/70 mt-1">Consultá nuestras redes para novedades de apertura.</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-nordic-oat/60 gap-4">
+                <p>© 2026 This & That Specialty Coffee. Todos los derechos reservados.</p>
+                <p>Precios expresados en USD · Tolerancia de retiro: 30 minutos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE CONFIRMACIÓN / TICKET DIGITAL ==================== -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-nordic-oat shadow-xl space-y-5 relative">
+            <div class="w-12 h-12 rounded-2xl bg-nordic-orange/15 text-nordic-orange flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+
+            <div class="text-center">
+                <h3 id="ticket-title" class="font-display font-bold text-2xl text-nordic-espresso">¡Reserva Confirmada!</h3>
+                <p id="ticket-subtitle" class="text-xs text-nordic-latte mt-1">Ya registramos tu pedido en el mostrador de This & That.</p>
+            </div>
+
+            <div id="ticket-details" class="p-4 rounded-2xl bg-nordic-cream border border-nordic-oat space-y-2.5 text-sm">
+                <!-- Detalles inyectados por JS -->
+            </div>
+
+            <div id="ticket-warning" class="p-3.5 rounded-xl bg-nordic-orange/10 border border-nordic-orange/30 text-xs text-nordic-roast leading-relaxed">
+                <!-- Aviso de 30 minutos -->
+            </div>
+
+            <button onclick="closeTicketModal()" class="w-full py-3 rounded-xl bg-nordic-espresso hover:bg-nordic-orange text-white font-medium text-sm transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PANEL DE BARISTA / LECTURA DE RESERVAS ==================== -->
+    <div id="staff-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col border border-nordic-oat shadow-xl overflow-hidden">
+            <!-- Header Modal -->
+            <div class="p-6 border-b border-nordic-oat bg-nordic-cream flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-nordic-orange">Vista de Mostrador</span>
+                    <h3 class="font-display font-bold text-xl text-nordic-espresso">Reservas Recibidas</h3>
+                </div>
+                <button onclick="toggleStaffModal()" class="w-9 h-9 rounded-xl bg-white border border-nordic-oat flex items-center justify-center text-nordic-espresso hover:bg-nordic-sand">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Tabs internas: Tazas Especiales vs Cata Semanal -->
+            <div class="px-6 pt-4 border-b border-nordic-oat flex gap-4 text-sm font-medium">
+                <button id="tab-btn-coffee" onclick="switchStaffTab('coffee')" class="pb-3 border-b-2 border-nordic-orange text-nordic-espresso">
+                    Preparaciones Especiales (<span id="count-coffee-tab">0</span>)
+                </button>
+                <button id="tab-btn-tasting" onclick="switchStaffTab('tasting')" class="pb-3 border-b-2 border-transparent text-nordic-latte hover:text-nordic-espresso">
+                    Cata Semanal (<span id="count-tasting-tab">0</span>/8)
+                </button>
+            </div>
+
+            <!-- Contenido Scrolleable -->
+            <div class="p-6 overflow-y-auto space-y-4 flex-1 bg-nordic-cream/40">
+                <!-- Lista de Reservas de Café -->
+                <div id="staff-coffee-list" class="space-y-3">
+                    <!-- Renderizado por JS -->
+                </div>
+
+                <!-- Lista de Reservas de Cata -->
+                <div id="staff-tasting-list" class="space-y-3 hidden">
+                    <!-- Renderizado por JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICACIÓN FLOTANTE (TOAST) ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-nordic-espresso text-white px-5 py-3.5 rounded-2xl shadow-lg border border-white/10 text-sm">
+        <p id="toast-message"></p>
+    </div>
+
+    <!-- ==================== LÓGICA DE NEGOCIO Y RESERVAS ==================== -->
+    <script>
+        // --- ESTADO EN MEMORIA DE LA APLICACIÓN ---
+        const MAX_DAILY_SPECIAL_CUPS = 50;
+        const MAX_TASTING_SPOTS = 8;
+        const PRICES = {
+            'V60': 5,
+            'Kyoto drip': 7,
+            'Siphon': 8
+        };
+
+        // Obtener fecha de hoy en formato YYYY-MM-DD local
+        function getTodayStr() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offset).toISOString().split('T')[0];
+        }
+
+        const todayStr = getTodayStr();
+
+        // Datos iniciales de ejemplo para que el panel de lectura tenga actividad desde el inicio
+        let coffeeReservations = [
+            {
+                id: 'RES-101',
+                name: 'Bang Chan',
+                contact: '@cb97',
+                date: todayStr,
+                time: '09:00',
+                deadline: '09:30',
+                cups: ['V60', 'Siphon'],
+                total: 13,
+                status: 'Activa' // Activa | Retirada | Vencida (+30 min)
+            },
+            {
+                id: 'RES-102',
+                name: 'Lee Know',
+                contact: 'minho@coffee.kr',
+                date: todayStr,
+                time: '11:30',
+                deadline: '12:00',
+                cups: ['Kyoto drip'],
+                total: 7,
+                status: 'Activa'
+            }
+        ];
+
+        let tastingReservations = [
+            {
+                id: 'CAT-01',
+                name: 'Han Jisung',
+                contact: '@han_j',
+                guests: 2,
+                total: 50
+            }
+        ];
+
+        // --- INICIALIZACIÓN DE CONTROLES ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('reservation-date');
+            dateInput.value = todayStr;
+            dateInput.min = todayStr;
+
+            populateTimeSlots();
+            updateDeadlinePreview();
+            updateDailyAvailabilityUI();
+            updateTastingUI();
+            renderStaffLists();
+
+            dateInput.addEventListener('change', () => {
+                updateDailyAvailabilityUI();
+            });
+
+            document.getElementById('reservation-time').addEventListener('change', () => {
+                updateDeadlinePreview();
+            });
+        });
+
+        // Generar franjas horarias de 08:00 a 19:30 (dentro del horario 8 a.m. - 8 p.m.)
+        function populateTimeSlots() {
+            const select = document.getElementById('reservation-time');
+            select.innerHTML = '';
+            for (let hour = 8; hour <= 19; hour++) {
+                for (let min of [0, 30]) {
+                    const hh = String(hour).padStart(2, '0');
+                    const mm = String(min).padStart(2, '0');
+                    const value = `${hh}:${mm}`;
+                    const label = formatTime12h(value);
+                    const opt = document.createElement('option');
+                    opt.value = value;
+                    opt.textContent = label;
+                    if (value === '09:00') opt.selected = true;
+                    select.appendChild(opt);
+                }
+            }
+        }
+
+        // Sumar 30 minutos a una hora HH:MM
+        function addThirtyMinutes(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            const totalMinutes = h * 60 + m + 30;
+            const newH = Math.floor(totalMinutes / 60);
+            const newM = totalMinutes % 60;
+            return `${String(newH).padStart(2, '0')}:${String(newM).padStart(2, '0')}`;
+        }
+
+        // Formatear HH:MM a formato amigable (ej. 09:30 a. m.)
+        function formatTime12h(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            const suffix = h >= 12 ? 'p. m.' : 'a. m.';
+            const hour12 = h % 12 === 0 ? 12 : h % 12;
+            return `${String(hour12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
+        }
+
+        function updateDeadlinePreview() {
+            const timeVal = document.getElementById('reservation-time').value;
+            const deadlineVal = addThirtyMinutes(timeVal);
+            document.getElementById('deadline-time-text').textContent = formatTime12h(deadlineVal);
+        }
+
+        // Calcular tazas reservadas (no vencidas) para una fecha específica
+        function getReservedCupsForDate(dateStr) {
+            return coffeeReservations
+                .filter(r => r.date === dateStr && r.status !== 'Vencida')
+                .reduce((acc, r) => acc + r.cups.length, 0);
+        }
+
+        // Actualizar contador de 50 tazas diarias
+        function updateDailyAvailabilityUI() {
+            const selectedDate = document.getElementById('reservation-date').value || todayStr;
+            const used = getReservedCupsForDate(selectedDate);
+            const remaining = Math.max(0, MAX_DAILY_SPECIAL_CUPS - used);
+            const pct = (remaining / MAX_DAILY_SPECIAL_CUPS) * 100;
+
+            document.getElementById('selected-date-label').textContent = selectedDate === todayStr ? 'Hoy' : selectedDate;
+            document.getElementById('remaining-cups-count').textContent = remaining;
+            document.getElementById('cups-progress-bar').style.width = `${pct}%`;
+
+            const statusText = document.getElementById('availability-status-text');
+            const submitBtn = document.getElementById('submit-coffee-btn');
+
+            if (remaining === 0) {
+                statusText.textContent = 'Cupo diario de 50 tazas agotado. Recordá que podés venir walk-in por Prensa Francesa.';
+                statusText.className = 'text-xs text-red-600 font-medium';
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                statusText.textContent = `Quedan ${remaining} tazas especiales disponibles para esta fecha (máx. 2 por persona).`;
+                statusText.className = 'text-xs text-nordic-latte';
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Preseleccionar método desde las tarjetas de carta
+        function preselectMethod(methodName) {
+            document.getElementById('method-cup-1').value = methodName;
+            updateOrderFormUI();
+            document.getElementById('reservas').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Actualizar interfaz de cantidad (1 o 2 tazas) y precio total
+        function updateOrderFormUI() {
+            const qty = parseInt(document.querySelector('input[name="cup-quantity"]:checked').value, 10);
+            const cup2Container = document.getElementById('cup-2-container');
+            const m1 = document.getElementById('method-cup-1').value;
+            const m2 = document.getElementById('method-cup-2').value;
+
+            let total = PRICES[m1];
+            if (qty === 2) {
+                cup2Container.classList.remove('hidden');
+                total += PRICES[m2];
+            } else {
+                cup2Container.classList.add('hidden');
+            }
+
+            document.getElementById('order-total-price').textContent = `$${total} USD`;
+        }
+
+        // --- ENVÍO DE RESERVA DE PREPARACIÓN ESPECIAL ---
+        document.getElementById('special-coffee-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('customer-name').value.trim();
+            const contact = document.getElementById('customer-contact').value.trim();
+            const date = document.getElementById('reservation-date').value;
+            const time = document.getElementById('reservation-time').value;
+            const qty = parseInt(document.querySelector('input[name="cup-quantity"]:checked').value, 10);
+            const m1 = document.getElementById('method-cup-1').value;
+            const m2 = document.getElementById('method-cup-2').value;
+
+            // Validar límite diario de 50 tazas
+            const usedToday = getReservedCupsForDate(date);
+            const remaining = MAX_DAILY_SPECIAL_CUPS - usedToday;
+
+            if (qty > remaining) {
+                showToast(`Solo quedan ${remaining} tazas disponibles para esa fecha.`);
+                return;
+            }
+
+            // Validar máximo 2 tazas por persona en el mismo día (por contacto/nombre)
+            const existingUserCups = coffeeReservations
+                .filter(r => r.date === date && r.status !== 'Vencida' && r.contact.toLowerCase() === contact.toLowerCase())
+                .reduce((acc, r) => acc + r.cups.length, 0);
+
+            if (existingUserCups + qty > 2) {
+                showToast(`Ya tenés ${existingUserCups} taza(s) reservada(s) ese día. El máximo es 2 por persona.`);
+                return;
+            }
+
+            const cups = qty === 1 ? [m1] : [m1, m2];
+            const total = cups.reduce((sum, c) => sum + PRICES[c], 0);
+            const deadline = addThirtyMinutes(time);
+            const newId = `RES-${101 + coffeeReservations.length}`;
+
+            const newReservation = {
+                id: newId,
+                name,
+                contact,
+                date,
+                time,
+                deadline,
+                cups,
+                total,
+                status: 'Activa'
+            };
+
+            coffeeReservations.unshift(newReservation);
+            updateDailyAvailabilityUI();
+            renderStaffLists();
+
+            // Mostrar ticket de confirmación
+            showTicketModal({
+                title: '¡Taza Reservada!',
+                subtitle: `Código de reserva: ${newId}`,
+                rows: [
+                    { label: 'Cliente', value: name },
+                    { label: 'Preparación', value: cups.join(' + ') },
+                    { label: 'Fecha y Hora', value: `${date} · ${formatTime12h(time)}` },
+                    { label: 'Límite de retiro', value: formatTime12h(deadline), highlight: true },
+                    { label: 'Total en local', value: `$${total} USD` }
+                ],
+                warning: `Recordatorio importante: Si tu reserva es a las ${formatTime12h(time)} y no retirás tu pedido antes de las ${formatTime12h(deadline)} (30 min), la reserva caduca automáticamente.`
+            });
+
+            e.target.reset();
+            document.getElementById('reservation-date').value = date;
+            populateTimeSlots();
+            updateDeadlinePreview();
+            updateOrderFormUI();
+        });
+
+        // --- ENVÍO DE RESERVA DE CATA SEMANAL ---
+        document.getElementById('tasting-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('tasting-name').value.trim();
+            const contact = document.getElementById('tasting-contact').value.trim();
+            const guests = parseInt(document.getElementById('tasting-guests').value, 10);
+
+            const usedSpots = tastingReservations.reduce((acc, t) => acc + t.guests, 0);
+            const remainingSpots = MAX_TASTING_SPOTS - usedSpots;
+
+            if (guests > remainingSpots) {
+                showToast(`Solo quedan ${remainingSpots} cupo(s) disponibles para la cata de esta semana.`);
+                return;
+            }
+
+            const total = guests * 25;
+            const newId = `CAT-0${tastingReservations.length + 1}`;
+
+            tastingReservations.unshift({
+                id: newId,
+                name,
+                contact,
+                guests,
+                total
+            });
+
+            updateTastingUI();
+            renderStaffLists();
+
+            showTicketModal({
+                title: '¡Lugar en Cata Confirmado!',
+                subtitle: `Código: ${newId}`,
+                rows: [
+                    { label: 'Asistente', value: name },
+                    { label: 'Cupos reservados', value: `${guests} persona(s)` },
+                    { label: 'Experiencia', value: 'Cata Semanal (Degustaciones)' },
+                    { label: 'Total en local', value: `$${total} USD` }
+                ],
+                warning: 'Te esperamos en This & That. Incluye degustación guiada de distintos métodos y orígenes de especialidad.'
+            });
+
+            e.target.reset();
+        });
+
+        function updateTastingUI() {
+            const usedSpots = tastingReservations.reduce((acc, t) => acc + t.guests, 0);
+            const remainingSpots = Math.max(0, MAX_TASTING_SPOTS - usedSpots);
+            document.getElementById('tasting-spots-left').textContent = remainingSpots;
+
+            const btn = document.getElementById('submit-tasting-btn');
+            if (remainingSpots === 0) {
+                btn.disabled = true;
+                btn.textContent = 'Cupos agotados esta semana';
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // --- PANEL DE LECTURA DE RESERVAS (STAFF / MOSTRADOR) ---
+        function toggleStaffModal() {
+            const modal = document.getElementById('staff-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                renderStaffLists();
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function switchStaffTab(tab) {
+            const coffeeList = document.getElementById('staff-coffee-list');
+            const tastingList = document.getElementById('staff-tasting-list');
+            const btnCoffee = document.getElementById('tab-btn-coffee');
+            const btnTasting = document.getElementById('tab-btn-tasting');
+
+            if (tab === 'coffee') {
+                coffeeList.classList.remove('hidden');
+                tastingList.classList.add('hidden');
+                btnCoffee.className = 'pb-3 border-b-2 border-nordic-orange text-nordic-espresso';
+                btnTasting.className = 'pb-3 border-b-2 border-transparent text-nordic-latte hover:text-nordic-espresso';
+            } else {
+                coffeeList.classList.add('hidden');
+                tastingList.classList.remove('hidden');
+                btnTasting.className = 'pb-3 border-b-2 border-nordic-orange text-nordic-espresso';
+                btnCoffee.className = 'pb-3 border-b-2 border-transparent text-nordic-latte hover:text-nordic-espresso';
+            }
+        }
+
+        function changeReservationStatus(id, newStatus) {
+            const item = coffeeReservations.find(r => r.id === id);
+            if (item) {
+                item.status = newStatus;
+                updateDailyAvailabilityUI();
+                renderStaffLists();
+                showToast(`Reserva ${id} marcada como "${newStatus}".`);
+            }
+        }
+
+        function renderStaffLists() {
+            const activeCount = coffeeReservations.filter(r => r.status === 'Activa').length;
+            const totalTastingGuests = tastingReservations.reduce((acc, t) => acc + t.guests, 0);
+
+            document.getElementById('staff-badge-count').textContent = activeCount + tastingReservations.length;
+            document.getElementById('count-coffee-tab').textContent = coffeeReservations.length;
+            document.getElementById('count-tasting-tab').textContent = totalTastingGuests;
+
+            const coffeeContainer = document.getElementById('staff-coffee-list');
+            coffeeContainer.innerHTML = coffeeReservations.map(r => {
+                let statusBadge = '';
+                if (r.status === 'Activa') {
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Pendiente de retiro</span>';
+                } else if (r.status === 'Retirada') {
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Entregada</span>';
+                } else {
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">Vencida (+30 min)</span>';
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl bg-white border border-nordic-oat flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-display font-bold text-sm text-nordic-espresso">${r.name}</span>
+                                <span class="text-xs text-nordic-latte">(${r.contact})</span>
+                                ${statusBadge}
+                            </div>
+                            <p class="text-sm font-medium text-nordic-orange">${r.cups.join(' + ')} · $${r.total} USD</p>
+                            <p class="text-xs text-nordic-roast">
+                                Fecha: <strong>${r.date}</strong> · Hora: <strong>${formatTime12h(r.time)}</strong> · 
+                                <span class="text-red-600 font-medium">Expira: ${formatTime12h(r.deadline)}</span>
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${r.status !== 'Retirada' ? `
+                                <button onclick="changeReservationStatus('${r.id}', 'Retirada')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition-colors">
+                                    Entregar
+                                </button>
+                            ` : ''}
+                            ${r.status !== 'Vencida' ? `
+                                <button onclick="changeReservationStatus('${r.id}', 'Vencida')" class="px-3 py-1.5 rounded-lg bg-nordic-sand hover:bg-red-100 hover:text-red-700 text-nordic-roast text-xs font-medium transition-colors">
+                                    Marcar vencida
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const tastingContainer = document.getElementById('staff-tasting-list');
+            tastingContainer.innerHTML = tastingReservations.map(t => `
+                <div class="p-4 rounded-2xl bg-white border border-nordic-oat flex items-center justify-between">
+                    <div>
+                        <p class="font-display font-bold text-sm text-nordic-espresso">${t.name} <span class="font-normal text-xs text-nordic-latte">(${t.contact})</span></p>
+                        <p class="text-xs text-nordic-roast mt-0.5">${t.guests} lugar(es) · Total: $${t.total} USD</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-nordic-orange/15 text-nordic-orange text-xs font-semibold">${t.id}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- UTILIDADES DE MODALES Y NOTIFICACIONES ---
+        function showTicketModal({ title, subtitle, rows, warning }) {
+            document.getElementById('ticket-title').textContent = title;
+            document.getElementById('ticket-subtitle').textContent = subtitle;
+            
+            const detailsEl = document.getElementById('ticket-details');
+            detailsEl.innerHTML = rows.map(row => `
+                <div class="flex justify-between items-center gap-2">
+                    <span class="text-nordic-latte text-xs">${row.label}</span>
+                    <span class="${row.highlight ? 'font-bold text-nordic-orange' : 'font-medium text-nordic-espresso'} text-right">${row.value}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('ticket-warning').textContent = warning;
+
+            const modal = document.getElementById('ticket-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTicketModal() {
+            const modal = document.getElementById('ticket-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
